@@ -267,4 +267,103 @@ flowchart LR
 | 8    | Final Decision                     | Event-driven downstream |
 
 ---
+Excellent choice — this is a **must-have diagram** in any banking modernization or RAP document.
 
+Below is a **Current State vs Target State Mermaid diagram**, written in enterprise architecture language and aligned directly to your **loan-origination orchestration model**.
+
+---
+
+```mermaid
+flowchart LR
+    %% =====================================================
+    %% CURRENT STATE
+    %% =====================================================
+
+    subgraph CS["CURRENT STATE – Fragmented Loan Origination"]
+        CS1[Multiple Intake Channels\nWeb • Branch • Broker]
+        CS2[Point-to-Point Integrations]
+        CS3[Legacy LOS A]
+        CS4[Legacy LOS B]
+        CS5[Legacy LOS C]
+        CS6[Manual Underwriting\nEmail • Spreadsheets]
+        CS7[Paper & Fax Documents]
+        CS8[Manual Data Entry]
+        CS9[Limited Visibility\nSiloed Reporting]
+    end
+
+    CS1 --> CS2
+    CS2 --> CS3
+    CS2 --> CS4
+    CS2 --> CS5
+
+    CS3 --> CS6
+    CS4 --> CS6
+    CS5 --> CS6
+
+    CS7 --> CS8
+    CS8 --> CS6
+
+    CS6 --> CS9
+
+
+    %% =====================================================
+    %% TARGET STATE
+    %% =====================================================
+
+    subgraph TS["TARGET STATE – Azure-Orchestrated Loan Origination"]
+        TS1[Unified Digital Intake\nAPI-Driven]
+        TS2[Azure Logic Apps\nBusiness Workflow Orchestration]
+        TS3[Azure Service Bus\nEvent-Driven Messaging]
+        TS4[Azure Functions\nBusiness Logic & Integration]
+        TS5[Azure Durable Functions\nStateful Orchestration]
+        TS6[Human-in-the-Loop\nApproval Workflows]
+        TS7[Automated Document Processing]
+        TS8[Unified LOS Participation]
+        TS9[End-to-End Visibility\nMonitoring & Audit]
+    end
+
+    TS1 --> TS2
+    TS2 --> TS3
+    TS3 --> TS4
+    TS4 --> TS5
+    TS5 --> TS6
+    TS6 --> TS5
+    TS5 --> TS7
+    TS5 --> TS8
+    TS5 --> TS9
+
+    %% =====================================================
+    %% VISUAL SEPARATION
+    %% =====================================================
+
+    CS9 --- TS1
+```
+
+---
+
+### 🧭 How to describe this in your RAP
+
+You can pair the diagram with this short narrative:
+
+> **Current State:**
+> Loan-origination workflows are fragmented across multiple LOS platforms with tightly coupled point-to-point integrations. Manual underwriting, document handling, and data re-entry introduce delays, increase operational risk, and limit visibility across the application-to-close lifecycle.
+
+> **Target State:**
+> A centralized Azure-based orchestration layer unifies multiple LOS platforms using event-driven integration. Workflow coordination, automation, and state management are handled through Logic Apps, Azure Functions, Durable Functions, and Service Bus—enabling faster processing, improved resiliency, and full lifecycle visibility.
+
+---
+
+### 🔁 Key Transformation Themes Highlighted
+
+| Area              | Current State        | Target State         |
+| ----------------- | -------------------- | -------------------- |
+| Integration       | Point-to-point       | Event-driven         |
+| Workflow          | Hard-coded           | Orchestrated         |
+| LOS               | Isolated             | Unified              |
+| Processing        | Sequential           | Parallel             |
+| Documents         | Manual               | Automated            |
+| Visibility        | Siloed               | End-to-end           |
+| Scalability       | Infrastructure-bound | Cloud-native         |
+| Change Management | High risk            | Configuration-driven |
+
+---
